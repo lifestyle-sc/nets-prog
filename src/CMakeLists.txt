@@ -30,9 +30,11 @@ function(apply_sanitizers tgt)
       endif()
     endforeach()
     if(_flags)
+      # Join list back to comma-separated string for the compiler flag
+      string(JOIN "," _flags_str ${_flags})
       # add compile+link sanitizer flags
-      target_compile_options(${tgt} PRIVATE -fsanitize=${_flags})
-      target_link_options(${tgt} PRIVATE -fsanitize=${_flags})
+      target_compile_options(${tgt} PRIVATE -fsanitize=${_flags_str})
+      target_link_options(${tgt} PRIVATE -fsanitize=${_flags_str})
       # helpful for nicer stacks
       target_compile_options(${tgt} PRIVATE -fno-omit-frame-pointer)
     endif()
@@ -78,13 +80,12 @@ target_compile_options(project_strict_warnings INTERFACE
 )
 
 # === Main App ===
-add_executable(example.tsk
-example.m.cpp
+add_executable(net.tsk
+net.m.cpp
 )
-target_link_libraries(example.tsk PRIVATE exlib project_strict_warnings)
+target_link_libraries(net.tsk PRIVATE netlib project_strict_warnings)
 
 # ===  Apply knobs in one place
-apply_sanitizers(exlib)
-apply_sanitizers(example.tsk)
-apply_profiler(example.tsk)
-
+# apply_sanitizers(netlib)
+apply_sanitizers(net.tsk)
+apply_profiler(net.tsk)

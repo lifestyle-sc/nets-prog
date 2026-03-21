@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(example CXX C)
+project(net CXX C)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
@@ -8,7 +8,7 @@ set(CMAKE_CXX_EXTENSIONS OFF) # Disables compiler-specific "shortcuts"
 enable_testing()
 
 add_subdirectory(src)
-add_subdirectory(groups/exlib)
+add_subdirectory(groups/netlib)
 
 add_custom_target(
     check-format ALL

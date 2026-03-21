@@ -6,3 +6,6 @@ build/
 
 # clangd
 .cache/
+
+# compile commands
+compile_commands.json
